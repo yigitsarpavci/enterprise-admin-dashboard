@@ -3,12 +3,11 @@
 import { useState, useMemo } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useKnowledgeBase } from "@/lib/hooks/use-knowledge";
-import { apiClient } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function KnowledgeBasePage() {
   const { t } = useLanguage();
-  const { items, isLoading, mutate } = useKnowledgeBase();
+  const { items, isLoading, createItem, deleteItem } = useKnowledgeBase();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,19 +34,12 @@ export default function KnowledgeBasePage() {
 
     setIsSubmitting(true);
     try {
-      const res = await apiClient.post("/api/knowledge", {
-        question: question.trim(),
-        answer: answer.trim(),
-        is_active: true,
-      });
-
-      if (res.success) {
-        // Optimistic cache revalidation
-        await mutate();
-        setQuestion("");
-        setAnswer("");
-        setIsModalOpen(false);
-      }
+      // The entry is shown immediately and rolled back if the API rejects it.
+      const pending = createItem({ question: question.trim(), answer: answer.trim() });
+      setQuestion("");
+      setAnswer("");
+      setIsModalOpen(false);
+      await pending;
     } catch (err) {
       console.error("Failed to create knowledge base entry:", err);
     } finally {
@@ -58,10 +50,11 @@ export default function KnowledgeBasePage() {
   const handleDelete = async () => {
     if (!deletingId) return;
     try {
-      await apiClient.delete(`/api/knowledge/${deletingId}`);
-      await mutate();
+      // Removed from the list at once; restored if the API refuses the delete.
+      const pending = deleteItem(deletingId);
       setDeleteConfirmOpen(false);
       setDeletingId(null);
+      await pending;
     } catch (err) {
       console.error("Failed to delete entry:", err);
     }
