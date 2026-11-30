@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/yigitsarpavci/enterprise-admin-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/enterprise-admin-dashboard/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-97%25%20API%20layer-brightgreen)](#testing)
+[![Security: CodeQL](https://img.shields.io/badge/security-CodeQL%20%7C%20Dependabot-success?logo=github)](https://github.com/yigitsarpavci/enterprise-admin-dashboard/security)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An internal operations tool for a small company: admins delegate tasks, employees log their work and daily routine checks, managers compare people and departments over a date range, and everyone shares an SOP / FAQ knowledge base. Next.js 16 and an Express 5 API run in one Node process and share one signed session.
