@@ -29,8 +29,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
     localStorage.setItem('nexus-lang', lang);
     document.cookie = `nexus-lang=${lang}; path=/; max-age=31536000; SameSite=Lax`; // 1 year
     
