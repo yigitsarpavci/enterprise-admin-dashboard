@@ -3,7 +3,6 @@
 [![CI](https://github.com/yigitsarpavci/enterprise-admin-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/yigitsarpavci/enterprise-admin-dashboard/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-97%25%20API%20layer-brightgreen)](#testing)
 [![Security: CodeQL](https://img.shields.io/badge/security-CodeQL%20%7C%20Dependabot-success?logo=github)](https://github.com/yigitsarpavci/enterprise-admin-dashboard/security)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An internal operations tool for a small company: admins delegate tasks, employees log their work and daily routine checks, managers compare people and departments over a date range, and everyone shares an SOP / FAQ knowledge base. Next.js 16 and an Express 5 API run in one Node process and share one signed session.
 
@@ -40,7 +39,7 @@ Captured from a production build with seeded demo data.
 
 - **Tasks.** Admins assign tasks with deadlines; employees move them through TODO, IN_PROGRESS and COMPLETED (or CANCELLED).
 - **Daily reports.** Employees log minutes against tasks and tick a configurable routine checklist each day.
-- **Comparison.** For a chosen period and department, employees are ranked by logged minutes and routine completion (checked items ÷ items × active days), alongside completed tasks.
+- **Comparison.** For a chosen period and department, employees are ranked by logged minutes and routine completion (checked items ÷ (items × active days)), alongside completed tasks.
 - **Knowledge base.** A searchable SOP / FAQ library served by the Express API. Creating or deleting an entry updates the list immediately (SWR optimistic update) and rolls back if the API refuses, e.g. a 403 for a non-admin.
 - **Roles.** `ADMIN` gets the management console; `USER` gets a personal dashboard with tasks, logs and the knowledge base.
 
@@ -102,6 +101,7 @@ CI (GitHub Actions) runs ESLint, the tests with the coverage gate, and a product
 | :--- | :---: | :--- |
 | `DATABASE_URL` | yes | Prisma SQLite URL, e.g. `file:./dev.db` |
 | `SESSION_SECRET` | production | Signs session cookies |
+| `COOKIE_SECURE` | no | Set to `true` over HTTPS to mark the session cookie `Secure` (default `false`) |
 | `SEED_ADMIN_PASSWORD` | no | Password for the seeded admin (dev default `admin12345`) |
 | `KNOWLEDGE_DB_PATH` | no | Knowledge-base SQLite file (default `knowledge.db`; tests use memory) |
 
