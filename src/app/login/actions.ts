@@ -36,7 +36,8 @@ export async function loginAction(prevState: unknown, formData: FormData) {
   await createSession(user.id, user.role);
 
   // Redirect to intended destination or default based on role
-  if (redirectTo && redirectTo.startsWith('/')) {
+  // Same-origin paths only: "//host" and "/\\host" would leave the site.
+  if (redirectTo && /^\/(?![\/\\])/.test(redirectTo)) {
     redirect(redirectTo);
   } else if (user.role === 'ADMIN') {
     redirect('/admin');

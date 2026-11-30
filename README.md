@@ -12,7 +12,7 @@ An internal operations tool for a small company: admins delegate tasks, employee
 
 ```bash
 cp .env.example .env && npm ci
-npx prisma db push && npm run seed   # seeds admin@company.com (password: SEED_ADMIN_PASSWORD, dev default admin12345)
+npx prisma db push && npm run seed   # seeds the admin user: sign in as "admin" (password: SEED_ADMIN_PASSWORD, dev default admin12345)
 npm run dev                          # http://localhost:3000 (Next.js + Express API)
 ```
 

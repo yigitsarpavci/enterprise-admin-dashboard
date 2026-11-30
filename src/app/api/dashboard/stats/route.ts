@@ -13,6 +13,11 @@ export async function GET(request: Request) {
 
   if (!userId) return NextResponse.json({ error: 'UserId required' }, { status: 400 });
 
+  // Employees may only read their own numbers; admins may read anyone's.
+  if (session.role !== 'ADMIN' && session.userId !== userId) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
   const sevenDaysAgo = new Date();
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
   sevenDaysAgo.setHours(0, 0, 0, 0);

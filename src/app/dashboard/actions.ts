@@ -66,8 +66,9 @@ export async function createReportAction(logs: Array<{ id?: string; description:
 
     for (const log of logs) {
       if (log.id) {
+        // Scoped to the caller's own report, so another user's log id cannot be edited.
         await prisma.workLogEntry.update({
-          where: { id: log.id },
+          where: { id: log.id, dailyReportId: report.id },
           data: {
             description: log.description,
             minutes: Number(log.minutes),
