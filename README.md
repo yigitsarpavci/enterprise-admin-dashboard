@@ -74,6 +74,16 @@ One signed, HTTP-only cookie protects both halves: `middleware.ts` gates `/admin
 - **Stateless signed sessions.** A `jose`-signed JWT in an HTTP-only cookie needs no session store and can be verified by both Next.js middleware and Express. The trade-off is that sessions cannot be revoked before they expire.
 - **Optimistic updates where latency is visible.** Knowledge-base writes update the SWR cache first and roll back on error; the rest of the app revalidates after server actions.
 
+## Known Limitations
+
+- **Tests cover the knowledge-base slice only** (API, controller, page, cache hook). The Prisma workforce domain and its server actions have no automated tests yet.
+- **Comparison is computed in application code.** The page loads every employee with their reports for the period and aggregates in JavaScript; with many users this should become a SQL `GROUP BY`.
+- **Search is client-side** substring matching over the loaded entries, not full-text search.
+- **SQLite only.** Fine for a demo or one office; concurrent writers would need PostgreSQL.
+- **No session revocation, password reset or rate limiting on login.**
+
+---
+
 ## Testing
 
 ```bash
