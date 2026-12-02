@@ -39,7 +39,7 @@ Captured from a production build with seeded demo data.
 
 - **Tasks.** Admins assign tasks with deadlines; employees move them through TODO, IN_PROGRESS and COMPLETED (or CANCELLED).
 - **Daily reports.** Employees log minutes against tasks and tick a configurable routine checklist each day.
-- **Comparison.** For a chosen period and department, employees are ranked by logged minutes and routine completion (checked items ÷ (items × active days)), alongside completed tasks.
+- **Comparison.** For a chosen period and department, employees are ranked by logged minutes and routine completion (checked items ÷ (routine items × days with a submitted report)), alongside completed tasks.
 - **Knowledge base.** A searchable SOP / FAQ library served by the Express API. Creating or deleting an entry updates the list immediately (SWR optimistic update) and rolls back if the API refuses, e.g. a 403 for a non-admin.
 - **Roles.** `ADMIN` gets the management console; `USER` gets a personal dashboard with tasks, logs and the knowledge base.
 
