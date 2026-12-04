@@ -70,7 +70,7 @@ One signed, HTTP-only cookie protects both halves: `middleware.ts` gates `/admin
 ## Design Decisions & Trade-offs
 
 - **One process, two frameworks.** `server.ts` mounts the Express API next to the Next.js handler, so there is one port, one deploy and one cookie domain. The knowledge base lives behind a conventional REST API (testable with Supertest, reusable by other clients); the workforce screens use server actions, which need no API layer.
-- **Two ORMs on purpose.** Prisma (schema-first, generated client) serves the relational workforce domain; TypeORM's DataMapper with decorated entities serves the API. It shows both styles, at the cost of two schemas and two SQLite files to keep in sync with migrations.
+- **Two ORMs on purpose.** Prisma (schema-first, generated client) serves the relational workforce domain; TypeORM's DataMapper with decorated entities serves the API. It shows both styles, at the cost of two schemas and two SQLite files to maintain.
 - **Stateless signed sessions.** A `jose`-signed JWT in an HTTP-only cookie needs no session store and can be verified by both Next.js middleware and Express. The trade-off is that sessions cannot be revoked before they expire.
 - **Optimistic updates where latency is visible.** Knowledge-base writes update the SWR cache first and roll back on error; the rest of the app revalidates after server actions.
 
@@ -93,7 +93,7 @@ npm run test:coverage  # coverage of the Express API layer (src/server), CI fail
 
 23 tests: Supertest integration tests for the knowledge-base API (CRUD, validation errors, 401 without a session, 403 for non-admin writes, persistence), controller unit tests, React Testing Library tests for the page (search, loading and empty states), and tests for the optimistic cache hook (immediate insert, server-copy swap, rollback on a failed create or delete). API-layer statement coverage is 97%.
 
-CI (GitHub Actions) runs ESLint, the tests with the coverage gate, and a production build on every push. CodeQL and Dependabot run on the repository.
+CI (GitHub Actions) runs ESLint, the tests with the coverage gate, and a production build on pushes to `main` and on pull requests. CodeQL and Dependabot run on the repository.
 
 ## Configuration
 
